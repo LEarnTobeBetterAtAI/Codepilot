@@ -1,0 +1,88 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* New visual polish and animations (adjusted) */
+.floating-card {
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms;
+}
+.floating-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+}
+
+/* Skeleton for scanning */
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* Scanning overlay */
+.scan-overlay {
+  position: absolute; inset: 0; display:flex; align-items:center; justify-content:center; z-index:60;
+}
+.scan-box {
+  background: rgba(6,8,23,0.7); border: 1px solid rgba(255,255,255,0.06); padding: 2rem; border-radius: 1rem; display:flex; gap:1rem; align-items:center;
+}
+.pulse-dot { width:10px; height:10px; background:#60a5fa; border-radius:999px; box-shadow:0 0 0 rgba(96,165,250,0.5); animation: pulse 1.6s infinite; }
+@keyframes pulse {
+  0% { transform: scale(0.6); box-shadow: 0 0 0 0 rgba(96,165,250,0.6); }
+  70% { transform: scale(1); box-shadow: 0 0 0 18px rgba(96,165,250,0); }
+  100% { transform: scale(0.6); box-shadow: 0 0 0 0 rgba(96,165,250,0); }
+}
+
+/* Accent card style to match upload component */
+.accent-card {
+  background: linear-gradient(180deg, rgba(99,102,241,0.04), rgba(139,92,246,0.02));
+  border: 1px solid rgba(124,58,237,0.08);
+  border-radius: 1rem;
+}
+
+/* Minor responsive tweaks */
+@media (max-width: 640px) {
+  .accent-card { padding: 0.75rem; }
+}
